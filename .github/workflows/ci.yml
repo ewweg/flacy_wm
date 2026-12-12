@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
       - run: nix develop -c cargo fmt --check
       - run: nix develop -c cargo clippy --all-targets --features x11,libei,debug -- -D warnings
       - run: nix develop -c cargo test --locked
