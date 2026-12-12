@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -euo pipefail
+project_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$project_dir"
+
+# An explicit option overrides the demo default, including --option=value.
+has_option() {
+    local wanted=$1
+    shift
+    for argument in "$@"; do
+        [[ "$argument" == "$wanted" || "$argument" == "$wanted="* ]] && return 0
+    done
+    return 1
+}
+defaults=()
+if ! has_option --config "$@"; then
+    defaults+=(--config "$project_dir/config/default.toml")
+fi
+if ! has_option --name "$@"; then
+    defaults+=(--name test)
+fi
+if ! has_option --mod-key "$@"; then
+    defaults+=(--mod-key Alt)
+fi
+if ! has_option --command "$@"; then
+    defaults+=(--command foot)
+fi
+exec nix develop --command dbus-run-session -- cargo run --quiet -- run "${defaults[@]}" "$@"

@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Called by the native compositor after its Wayland socket exists. Do not update
+# the main session environment for nested/headless instances.
+[[ "${FLACY_SESSION_MANAGED:-}" == 1 ]] || exit 0
+[[ -f "${FLACY_SESSION_MARKER:-}" ]] || exit 0
+: "${WAYLAND_DISPLAY:?Flacy has not created its Wayland socket}"
+# Clearing an absent display also clears a previous session's activation value.
+export DISPLAY="${DISPLAY-}"
+variables=(WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP XDG_SESSION_TYPE)
+dbus-update-activation-environment --systemd "${variables[@]}"
+# Portal units require graphical-session.target; start it only after importing
+# the new socket so D-Bus activation connects to this compositor.
+systemctl --user start flacy-session.target
+if [[ ! -f "$FLACY_SESSION_MARKER" ]]; then
+    systemctl --user stop flacy-session.target
+fi

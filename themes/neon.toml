@@ -1,0 +1,9 @@
+background = [0.015, 0.01, 0.04, 1.0]
+border = [0.65, 0.2, 1.0, 1.0]
+border_width = 3
+opacity = 0.98
+radius = 8.0
+shader = "builtin:neon"
+animated = true
+background_shader = "builtin:aurora"
+overlay_shader = "builtin:ripple"

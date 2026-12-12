@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+project_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+exec nix develop "$project_dir" --command cargo run --manifest-path "$project_dir/Cargo.toml" --quiet -- "$@"

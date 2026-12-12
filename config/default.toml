@@ -1,0 +1,100 @@
+# ~/.config/flacy/config.toml — изменения применяются командой flacy ctl reload
+startup = []
+
+[input]
+modifier = "Super"
+layouts = "us,ru"
+options = "grp:alt_shift_toggle,caps:hyper"
+focus_follows_mouse = true
+repeat_rate = 30
+repeat_delay = 300
+
+[desktop]
+default_zoom = 1.0
+min_zoom = 0.05
+max_zoom = 8.0
+pan_step = 180.0
+zoom_step = 1.15
+gap = 8.0
+snap_distance = 24.0
+hot_corner_size = 2.0
+
+[visual]
+background = [0.025, 0.035, 0.055, 1.0]
+border = [0.4, 0.7, 1.0, 1.0]
+border_width = 2
+opacity = 1.0
+radius = 12.0
+header = [0.09, 0.12, 0.18, 1.0]
+close_button = [0.85, 0.25, 0.32, 1.0]
+maximize_button = [0.28, 0.65, 0.46, 1.0]
+animated = false
+# shader = "/home/ken/.config/flacy/shaders/custom.frag"
+
+[binds]
+"Mod+Q" = "spawn ghostty"
+"Mod+Return" = "spawn foot"
+"Mod+E" = "spawn /home/ken/Projects/Findy/scripts/run.sh"
+"Mod+R" = "spawn fuzzel"
+"Mod+Z" = "spawn /home/ken/.local/bin/kclock-toggle.sh"
+"Mod+T" = "spawn /home/ken/.local/bin/obsidian-toggle.sh"
+"Mod+G" = "spawn /home/ken/.local/bin/feishin-toggle.sh"
+"Mod+Y" = "spawn /home/ken/.local/bin/pomodoro-toggle.sh"
+"Mod+A" = "focus left"
+"Mod+D" = "focus right"
+"Mod+W" = "focus up"
+"Mod+S" = "focus down"
+"Mod+F" = "fullscreen"
+"Mod+V" = "center"
+"Mod+N" = "close"
+"Mod+B" = "detach"
+"Mod+Left" = "pan left"
+"Mod+Right" = "pan right"
+"Mod+Up" = "pan up"
+"Mod+Down" = "pan down"
+"Mod+equal" = "zoom in"
+"Mod+minus" = "zoom out"
+"Mod+BackSpace" = "zoom reset"
+"Mod+Shift+A" = "attach left"
+"Mod+Shift+D" = "attach right"
+"Mod+Shift+W" = "attach up"
+"Mod+Shift+S" = "attach down"
+"Mod+bracketleft" = "ribbon prev"
+"Mod+bracketright" = "ribbon next"
+"Mod+1" = "bookmark go 1"
+"Mod+2" = "bookmark go 2"
+"Mod+3" = "bookmark go 3"
+"Mod+4" = "bookmark go 4"
+"Mod+5" = "bookmark go 5"
+"Mod+6" = "bookmark go 6"
+"Mod+7" = "bookmark go 7"
+"Mod+8" = "bookmark go 8"
+"Mod+9" = "bookmark go 9"
+"Mod+0" = "bookmark go 10"
+"Mod+Shift+1" = "bookmark save 1"
+"Mod+Shift+2" = "bookmark save 2"
+"Mod+Shift+3" = "bookmark save 3"
+"Mod+Shift+R" = "reload"
+"Mod+Ctrl+Escape" = "quit"
+"XF86AudioPlay" = "spawn playerctl play-pause"
+"XF86AudioNext" = "spawn playerctl next"
+"XF86AudioPrev" = "spawn playerctl previous"
+"F6" = "spawn wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
+
+# Хуки запускают команды асинхронно. Событие передаётся в FLACY_EVENT.
+# Доступны open, close, focus, move, zoom, attach, detach, theme, fullscreen.
+[hooks]
+
+[headless]
+width = 1280
+height = 720
+refresh = 60
+
+# DRM-выходы применяются при подключении монитора или запуске сессии.
+[outputs.HDMI-A-2]
+width = 1920
+height = 1080
+refresh = 71.910
+scale = 1.0
+x = 0
+y = 0

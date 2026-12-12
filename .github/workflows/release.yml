@@ -1,0 +1,24 @@
+name: Prepare release
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Public version
+        required: true
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: cachix/install-nix-action@v31
+      - run: nix build
+      - run: nix develop -c cargo test --locked
+      - name: Create source archive
+        run: git archive --format=tar.gz --output=flacy-source.tar.gz HEAD
+      - uses: softprops/action-gh-release@v2
+        with:
+          draft: true
+          tag_name: v${{ inputs.version }}
+          files: flacy-source.tar.gz

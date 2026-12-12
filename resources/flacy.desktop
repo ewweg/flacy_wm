@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Flacy
+Comment=Infinite Wayland desktop
+Exec=flacy-session
+Type=Application
+DesktopNames=flacy;X-NIXOS-SYSTEMD-AWARE

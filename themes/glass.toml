@@ -1,0 +1,9 @@
+background = [0.08, 0.12, 0.2, 1.0]
+border = [0.72, 0.84, 1.0, 0.75]
+border_width = 2
+opacity = 0.86
+radius = 18.0
+shader = "builtin:glass"
+animated = false
+background_shader = "builtin:aurora"
+overlay_shader = "builtin:ripple"
